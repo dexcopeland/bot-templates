@@ -1,0 +1,15 @@
+{
+  "name": "agent-template-kit",
+  "displayName": "Agent Template Kit",
+  "version": "0.1.0",
+  "description": "Build, validate, and version shareable agent templates: card, persona, hard rules, skills, routines, trial checks, and a portable recipe.",
+  "author": { "name": "Dex-Xavier Copeland" },
+  "license": "MIT",
+  "keywords": ["agent-template", "grok-bot", "persona", "skills", "validation"],
+  "category": "developer-tools",
+  "tags": ["authoring", "templates"],
+  "skills": "./skills/",
+  "rules": "./rules/",
+  "agents": "./agents/",
+  "commands": "./commands/"
+}

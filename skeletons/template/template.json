@@ -1,9 +1,14 @@
 {
   "id": "{{template-id}}",
   "name": "{{Template Name}}",
-  "description": "{{One-line description.}}",
+  "description": "{{One line, 20 to 200 characters, saying what the bot does and the boundary it keeps.}}",
   "domain": "{{domain}}",
   "domains": ["{{domain}}"],
-  "skills": ["{{skill-id}}"],
-  "example": false
+  "skills": ["getting-started"],
+  "example": false,
+  "version": "0.1.0",
+  "status": "draft",
+  "license": "MIT",
+  "avatar": { "color": "{{color}}", "shape": "{{shape}}" },
+  "credits": []
 }

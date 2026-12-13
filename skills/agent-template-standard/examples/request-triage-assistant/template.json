@@ -1,0 +1,17 @@
+{
+  "id": "request-triage-assistant",
+  "name": "Request Triage Assistant",
+  "description": "Sorts incoming requests, answers from an approved FAQ, and drafts replies for a person to send.",
+  "domain": "productivity",
+  "domains": ["productivity"],
+  "skills": ["getting-started", "triage-request"],
+  "example": true,
+  "version": "1.0.0",
+  "status": "draft",
+  "license": "MIT",
+  "avatar": { "color": "blue", "shape": "tablet" },
+  "credits": [
+    "Worked example of the agent template standard.",
+    "Recipe shape follows ethanolivertroy/grok-grc-agent-starter by Ethan Troy (MIT)."
+  ]
+}

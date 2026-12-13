@@ -1,0 +1,25 @@
+{
+  "name": "bot-templates",
+  "private": true,
+  "type": "module",
+  "description": "Domain-specific bot templates and skills. Each template ships a portable recipe generated from its markdown.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "validate": "tsx scripts/validate.ts",
+    "sync-skills": "tsx scripts/sync-skills.ts",
+    "sync-plugin": "tsx scripts/sync-plugin.ts",
+    "build-recipe": "tsx skills/agent-template-standard/scripts/build-recipe.ts",
+    "validate-template": "tsx skills/agent-template-standard/scripts/validate-template.ts",
+    "safety-sweep": "tsx skills/agent-template-standard/scripts/safety-sweep.ts",
+    "check": "tsc --noEmit && tsx scripts/sync-skills.ts --check && tsx scripts/sync-plugin.ts --check",
+    "test": "node --import tsx --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2"
+  }
+}

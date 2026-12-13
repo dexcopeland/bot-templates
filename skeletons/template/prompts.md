@@ -1,4 +1,4 @@
 # Example prompts
 
 - {{A normal request.}}
-- {{A request that should hit a guardrail or a clarifying question.}}
+- {{A request the source of truth does not cover.}}

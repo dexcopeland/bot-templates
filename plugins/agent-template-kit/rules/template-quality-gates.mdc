@@ -1,0 +1,18 @@
+---
+description: Checks to keep an agent template folder valid while editing it.
+globs:
+  - templates/**/*
+  - skills/agent-template-standard/examples/**/*
+alwaysApply: false
+---
+
+# Template quality gates
+
+When editing a file under a template folder:
+
+1. Keep persona.md, scope.md, tools.md, routines.md, prompts.md, and checks.md free of host product names.
+2. Keep hard rules numbered. Keep a check case for each rule, including covered, gap, trap, injection, approval, and stop.
+3. Do not hand-edit recipe.json. Regenerate it with `npm run build-recipe -- <template-dir> --write`.
+4. Bump version and add a CHANGELOG.md entry when the template changes.
+5. Run `npm run validate-template -- <template-dir>` before calling the template ready.
+6. Each routine needs a Nothing to report line: the one-line reply when the run finds nothing to change.

@@ -1,19 +1,19 @@
 # Grok Bot setup
 
-Create a bot in Grok Bot and fill it from this folder.
+1. Create a bot named {{Template Name}}.
+2. Paste persona.md, then the numbered hard rules from scope.md, as standing rules.
+3. Add each folder under skills/ as a skill. Skip skills/README.md.
+4. Add a routine from routines.md only when you want that schedule.
+5. Connect the capabilities in tools.md. Do not connect a send action the hard rules forbid.
+6. Run the cases in checks.md.
 
-1. Create a bot.
-2. Name: {{Template Name}}.
-3. Description / persona instructions: paste `persona.md`, then `scope.md`.
-4. Skills: add each skill folder under `skills/`. Skip `skills/README.md`. Each skill folder contains `SKILL.md`.
-5. Routines: add a routine only when `routines.md` describes one.
-6. Connectors: connect the capabilities listed in `tools.md`.
-7. Try a prompt from `prompts.md`.
+Shortcut: ask the main assistant to create a bot from recipe.json in this folder. Whether that import accepts the file depends on the host. The markdown in this folder is the source if the import does not.
 
-| Grok Bot field | Source in this folder |
+| Field | Source in this folder |
 | --- | --- |
-| Name | `template.json` field `name` |
-| Description / persona | `persona.md` and `scope.md` |
-| Skills | `skills/<skill-id>/` |
-| Routines | `routines.md` |
-| Connectors | `tools.md` |
+| Name | template.json name |
+| Description | template.json description |
+| Standing rules | persona.md and the hard rules in scope.md |
+| Skills | skills/<skill-id>/ |
+| Routines | routines.md |
+| Connectors | tools.md |

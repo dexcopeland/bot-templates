@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "catalog.schema.json",
   "title": "Bot template catalog",
-  "description": "Index of skills and bot templates. scripts/validate.py enforces this shape.",
+  "description": "Index of skills and bot templates. npm run validate enforces this shape.",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "skills", "templates"],

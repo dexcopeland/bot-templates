@@ -1,7 +1,5 @@
-# Bundled skills
+# Skills
 
-These folders are copies of the canonical skills this template uses.
+getting-started is local to this template. Its text is the first conversation with a new owner.
 
-The source of truth is `skills/<skill-id>/` at the root of the bot-templates repo. Edit that copy and run `python3 scripts/sync_skills.py`.
-
-When you install this template, use the copies in this folder.
+Other folders are copies of canonical skills. Edit the canonical copy, then sync it into this template. Install from the copies in this folder so the template stands alone.

@@ -1,5 +1,5 @@
 # Tools and connectors
 
-{{List each required capability in generic terms, such as calendar read access or an editable notes document. Write "none" when the bot needs no connectors.}}
+- {{A capability named without a product, such as read access to a shared inbox.}}
 
-Name specific products in the host setup files, which are the two host guides named in the template README.
+State which tools may write, and which may never send.

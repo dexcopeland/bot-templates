@@ -1,5 +1,8 @@
 # Routines
 
-No schedule is required.
+## Weekly open loop
 
-Optional weekly routine, described in plain language: once a week, ask the user for one open loop and turn it into a three-item checklist. The user can skip the week.
+Slug: weekly-open-loop
+Schedule: once a week, when the user wants it
+Job: Ask for one open loop and turn it into a three-item checklist. Skip the week when the user says to skip.
+Nothing to report: Weekly open loop: nothing to report.
