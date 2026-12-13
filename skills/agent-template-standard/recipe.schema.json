@@ -46,7 +46,24 @@
         "properties": {
           "name": { "type": "string", "minLength": 1 },
           "description": { "type": "string", "minLength": 1 },
-          "content": { "type": "string", "minLength": 1 }
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Skill text. When the skill links helper files, this also includes those files and tells the host to save each one at its path before following the link."
+          },
+          "files": {
+            "type": "array",
+            "description": "Helper files linked from the skill. Paths are relative to the skill folder. Save each file before following links in content.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "content"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "content": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
         }
       }
     },

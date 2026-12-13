@@ -31,7 +31,7 @@ This folder is the whole package. Use the skills in `skills/`. You can copy the 
 ## If a share link is missing
 
 ```text
-Create a new Grok Bot named "Example Assistant" from the profile, standing rules in memory, skills, and routines in https://raw.githubusercontent.com/dexcopeland/bot-templates/main/templates/example/example-assistant/recipe.json.
+Create a new Grok Bot named "Example Assistant" from the profile, standing rules in memory, skills, and routines in https://raw.githubusercontent.com/dexcopeland/bot-templates/main/templates/example/example-assistant/recipe.json. When a skill lists files, save each file at its path next to that skill before following links in the skill text.
 ```
 
 The field meanings are in the recipe schema next to the agent-template-standard skill. This repository has not verified that a host import accepts recipe.json. If it does not, build the bot from the markdown in this folder.

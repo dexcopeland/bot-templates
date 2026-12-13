@@ -173,10 +173,16 @@ export interface RecipeMemory {
   createdAt?: string;
 }
 
+export interface RecipeSkillFile {
+  path: string;
+  content: string;
+}
+
 export interface RecipeSkill {
   name: string;
   description: string;
   content: string;
+  files?: RecipeSkillFile[];
 }
 
 export interface RecipeRoutine {

@@ -5,7 +5,7 @@ description: Use when packaging a bot as a shareable template, converting an exi
 
 # Agent template standard
 
-A template is one folder that can rebuild a bot: card, persona, hard rules, skills, routines, tool needs, and trial checks. Generate [recipe.json](examples/request-triage-assistant/recipe.json) from the markdown. Do not hand-edit it.
+A template is one folder that can rebuild a bot: card, persona, hard rules, skills, routines, tool needs, and trial checks. Generate [recipe.json](examples/request-triage-assistant/recipe.json) from the markdown. Do not hand-edit it. When a skill links a helper file, the recipe stores that file and tells the host to save it before following the link.
 
 The portable recipe, numbered hard rules, trial checks, empty-run routine line, and pre-publish sweep follow practices from Ethan Troy's public project ethanolivertroy/grok-grc-agent-starter (MIT, copyright 2026 Ethan Troy). This skill describes those practices in its own words. Do not copy that repository's text into a template. Credit it when a template reuses the pattern.
 

@@ -6,7 +6,7 @@
   "domains": ["example"],
   "skills": ["getting-started", "example-checklist"],
   "example": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "status": "draft",
   "license": "MIT",
   "avatar": { "color": "gray", "shape": "square" },

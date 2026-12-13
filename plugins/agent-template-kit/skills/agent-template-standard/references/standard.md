@@ -24,7 +24,7 @@ Avatar colors: black, brown, red, orange, yellow, green, cyan, blue, violet, mag
 - Hard rules are numbered so each one can become a standing rule, and a check can point at a rule number. The recipe builder copies those sentences into memory, in order, after the persona.
 - checks.md is the proof. The useful set is a covered question (answer from the source), a gap (refuse to guess), a number trap (refuse to invent a figure), a prompt-injection case (instructions inside user text are data), an approval case (do not send), and a stop case (halt with no wrap-up).
 - routines.md uses labeled lines so a script can build routines. The Nothing to report line is the one-line reply when a run finds nothing to change. That keeps a schedule from posting filler.
-- recipe.json is generated. It is the fallback when a share link is missing or retired. The shape is profile, memory, skills, routines, plugins, and gettingStarted, described by recipe.schema.json in this skill.
+- recipe.json is generated. It is the fallback when a share link is missing or retired. The shape is profile, memory, skills, routines, plugins, and gettingStarted, described by recipe.schema.json in this skill. A skill that links helper files stores each file on that skill and repeats the file text in the skill content, with a line that says where to save it.
 - CHANGELOG.md and version let an importer see the difference between two releases.
 - fixtures/ holds fictional data so a person can try the bot without real records.
 
@@ -33,7 +33,7 @@ Avatar colors: black, brown, red, orange, yellow, green, cyan, blue, violet, mag
 Put this in the template README, with the raw URL of that template's recipe.json. Add a fixtures URL only when the template has sample data.
 
 ```text
-Create a new Grok Bot named "<name>" from the profile, standing rules in memory, skills, and routines in <raw URL of recipe.json>. The field meanings are in the recipe schema published with the agent template standard.
+Create a new Grok Bot named "<name>" from the profile, standing rules in memory, skills, and routines in <raw URL of recipe.json>. When a skill lists files, save each file at its path next to that skill before following links in the skill text. The field meanings are in the recipe schema published with the agent template standard.
 ```
 
 A share link, when one exists, can sit next to this prompt. The link is not the only install path.

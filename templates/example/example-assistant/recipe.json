@@ -44,7 +44,13 @@
     {
       "name": "example-checklist",
       "description": "Turn one short request into a three-item checklist. Use when installing or trying the example-assistant template, or when you need a sample of this repo's skill format. This is an example skill.",
-      "content": "# Example Checklist\n\nEXAMPLE. This skill shows the skill folder layout. It turns one short request into a three-item checklist. It is a sample, and it does not record a real workflow used by Dex Copeland.\n\n## Instructions\n\n1. If the user did not name a topic, ask for one topic and stop.\n2. Read [references/format.md](references/format.md) in this folder.\n3. Reply with exactly three checklist lines in that format, and no other sections.\n4. Use the user's words for the topic. Do not add research, tools, or extra steps.\n\n## Limits\n\nStay inside the request. If the user asks for something other than a checklist, say that this sample only writes a three-item checklist."
+      "content": "# Example Checklist\n\nEXAMPLE. This skill shows the skill folder layout. It turns one short request into a three-item checklist. It is a sample, and it does not record a real workflow used by Dex Copeland.\n\n## Instructions\n\n1. If the user did not name a topic, ask for one topic and stop.\n2. Read [references/format.md](references/format.md) in this folder.\n3. Reply with exactly three checklist lines in that format, and no other sections.\n4. Use the user's words for the topic. Do not add research, tools, or extra steps.\n\n## Limits\n\nStay inside the request. If the user asks for something other than a checklist, say that this sample only writes a three-item checklist.\n\nLinked helper files are part of this skill.\n\nSave this as references/format.md next to the skill, then read it when the instructions link that path:\n\n# Checklist format\n\nWrite three lines. Each line starts with `- [ ] ` and states one concrete next step in a plain sentence. Do not number the lines. Do not add a title, a preface, or a closing sentence.",
+      "files": [
+        {
+          "path": "references/format.md",
+          "content": "# Checklist format\n\nWrite three lines. Each line starts with `- [ ] ` and states one concrete next step in a plain sentence. Do not number the lines. Do not add a title, a preface, or a closing sentence."
+        }
+      ]
     }
   ],
   "routines": [

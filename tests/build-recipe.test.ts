@@ -82,7 +82,51 @@ test("memory mirrors the persona and numbered hard rules in order", () => {
   assert.deepEqual(recipe.gettingStarted, { skill: "getting-started" });
   assert.equal(recipe.routines[0]?.slug, "morning-pass");
   assert.match(recipe.routines[0]?.content ?? "", /nothing to report/);
+  assert.equal(recipe.skills[0]?.files, undefined);
   assert.deepEqual(recipe.plugins, []);
+});
+
+test("linked helper files are stored and repeated in the skill text", () => {
+  const root = template();
+  const skillDir = path.join(root, "skills", "checklist");
+  fs.mkdirSync(path.join(skillDir, "references"), { recursive: true });
+  fs.writeFileSync(
+    path.join(skillDir, "SKILL.md"),
+    [
+      "---",
+      "name: checklist",
+      "description: Use when a checklist is requested.",
+      "---",
+      "",
+      "# Checklist",
+      "",
+      "Read [references/format.md](references/format.md).",
+      "Also see [references/extra.md](references/extra.md).",
+      "Skip [escape](../outside.md) and [web](https://example.com/note).",
+      "",
+    ].join("\n"),
+    "utf8",
+  );
+  fs.writeFileSync(path.join(skillDir, "references", "format.md"), "Each line starts with a checkbox.\n", "utf8");
+  fs.writeFileSync(path.join(skillDir, "references", "extra.md"), "More detail is in [nested.md](nested.md).\n", "utf8");
+  fs.writeFileSync(path.join(skillDir, "references", "nested.md"), "Nested helper text.\n", "utf8");
+  fs.writeFileSync(path.join(root, "outside.md"), "Do not include this.\n", "utf8");
+  const meta = JSON.parse(fs.readFileSync(path.join(root, "template.json"), "utf8")) as { skills: string[] };
+  meta.skills = ["checklist"];
+  fs.writeFileSync(path.join(root, "template.json"), JSON.stringify(meta), "utf8");
+
+  const recipe = buildRecipe(root);
+  const skill = recipe.skills[0];
+  assert.ok(skill);
+  assert.deepEqual(
+    skill.files?.map((file) => file.path),
+    ["references/extra.md", "references/format.md", "references/nested.md"],
+  );
+  assert.equal(skill.files?.[1]?.content, "Each line starts with a checkbox.");
+  assert.match(skill.content, /Save this as references\/format.md/);
+  assert.match(skill.content, /Each line starts with a checkbox\./);
+  assert.match(skill.content, /Nested helper text\./);
+  assert.doesNotMatch(skill.content, /Do not include this/);
 });
 
 test("check fails until write regenerates recipe.json", () => {

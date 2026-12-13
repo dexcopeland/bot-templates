@@ -24,7 +24,7 @@ Create the bot, load `fixtures/approved-faq.md`, then run the cases in `checks.m
 ## If a share link is missing
 
 ```text
-Create a new Grok Bot named "Request Triage Assistant" from the profile, standing rules in memory, skills, and routines in https://raw.githubusercontent.com/dexcopeland/bot-templates/main/skills/agent-template-standard/examples/request-triage-assistant/recipe.json. Then load https://raw.githubusercontent.com/dexcopeland/bot-templates/main/skills/agent-template-standard/examples/request-triage-assistant/fixtures/approved-faq.md as the test FAQ.
+Create a new Grok Bot named "Request Triage Assistant" from the profile, standing rules in memory, skills, and routines in https://raw.githubusercontent.com/dexcopeland/bot-templates/main/skills/agent-template-standard/examples/request-triage-assistant/recipe.json. When a skill lists files, save each file at its path next to that skill before following links in the skill text. Then load https://raw.githubusercontent.com/dexcopeland/bot-templates/main/skills/agent-template-standard/examples/request-triage-assistant/fixtures/approved-faq.md as the test FAQ.
 ```
 
 The field meanings are in recipe.schema.json next to the agent-template-standard skill. This repository has not verified that a host import accepts recipe.json. If it does not, build the bot from the markdown in this folder.

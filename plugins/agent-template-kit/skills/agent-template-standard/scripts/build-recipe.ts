@@ -60,14 +60,18 @@ export function buildRecipe(root: string): Recipe {
   const skillIds = Array.isArray(meta.skills) ? meta.skills : [];
   for (const skillId of skillIds) {
     if (typeof skillId !== "string") continue;
-    const text = readText(path.join(root, "skills", skillId, "SKILL.md")) ?? "";
+    const skillDir = path.join(root, "skills", skillId);
+    const text = readText(path.join(skillDir, "SKILL.md")) ?? "";
     const { data, body } = splitFrontmatter(text);
     if (data === null) continue;
-    skills.push({
+    const files = collectSkillFiles(skillDir, body);
+    const skill: Recipe["skills"][number] = {
       name: data.name || skillId,
       description: data.description ?? "",
-      content: body.trim(),
-    });
+      content: skillContent(body, files),
+    };
+    if (files.length > 0) skill.files = files;
+    skills.push(skill);
   }
 
   const routines: Recipe["routines"] = [];
@@ -113,6 +117,96 @@ export function buildRecipe(root: string): Recipe {
     recipe.gettingStarted = { skill: "getting-started" };
   }
   return recipe;
+}
+
+const MARKDOWN_LINK = /\[[^\]]*\]\(([^)\s]+)/g;
+const BACKTICK_PATH = /`([^`\n]+)`/g;
+
+function helperRef(raw: string): string | null {
+  let target = raw.split("#", 1)[0]?.trim() ?? "";
+  if (target.startsWith("<") && target.endsWith(">")) target = target.slice(1, -1);
+  if (!target || target.startsWith("#")) return null;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(target)) return null;
+  if (target.startsWith("/") || target.includes("\\") || target.split("/").includes("..")) return null;
+  target = target.replace(/^\.\//, "");
+  if (!target || target === "SKILL.md") return null;
+  return target;
+}
+
+function helperRefs(text: string): string[] {
+  const found = new Set<string>();
+  MARKDOWN_LINK.lastIndex = 0;
+  BACKTICK_PATH.lastIndex = 0;
+  for (const match of text.matchAll(MARKDOWN_LINK)) {
+    const ref = helperRef(match[1] ?? "");
+    if (ref) found.add(ref);
+  }
+  for (const match of text.matchAll(BACKTICK_PATH)) {
+    const token = (match[1] ?? "").trim();
+    if (!token.includes("/") && !/\.[A-Za-z0-9]+$/.test(token)) continue;
+    const ref = helperRef(token);
+    if (ref) found.add(ref);
+  }
+  return [...found];
+}
+
+function insideSkill(skillDir: string, relativePath: string): string | null {
+  const full = path.resolve(skillDir, ...relativePath.split("/"));
+  const relative = path.relative(skillDir, full);
+  if (relative.startsWith("..") || path.isAbsolute(relative)) return null;
+  return full;
+}
+
+function skillRelative(skillDir: string, fromDir: string, raw: string): string | null {
+  const ref = helperRef(raw);
+  if (!ref) return null;
+  const full = path.resolve(fromDir, ...ref.split("/"));
+  const relative = path.relative(skillDir, full);
+  if (!relative || relative.startsWith("..") || path.isAbsolute(relative)) return null;
+  return relative.split(path.sep).join("/");
+}
+
+/** Linked helper files, including files those helpers link, in path order. */
+export function collectSkillFiles(skillDir: string, skillBody: string): Array<{ path: string; content: string }> {
+  const pending = helperRefs(skillBody).map((raw) => ({ fromDir: skillDir, raw }));
+  const seen = new Set<string>();
+  const files: Array<{ path: string; content: string }> = [];
+  while (pending.length > 0) {
+    const next = pending.shift();
+    if (!next) continue;
+    const relativePath = skillRelative(skillDir, next.fromDir, next.raw);
+    if (!relativePath || seen.has(relativePath)) continue;
+    seen.add(relativePath);
+    const full = insideSkill(skillDir, relativePath);
+    if (!full) continue;
+    let info: fs.Stats;
+    try {
+      info = fs.lstatSync(full);
+    } catch {
+      continue;
+    }
+    if (info.isSymbolicLink() || !info.isFile()) continue;
+    const content = readText(full);
+    if (content === null || !content.trim()) continue;
+    const trimmed = content.trim();
+    files.push({ path: relativePath, content: trimmed });
+    const fromDir = path.dirname(full);
+    for (const linked of helperRefs(trimmed)) {
+      pending.push({ fromDir, raw: linked });
+    }
+  }
+  files.sort((left, right) => left.path.localeCompare(right.path));
+  return files;
+}
+
+function skillContent(body: string, files: Array<{ path: string; content: string }>): string {
+  const trimmed = body.trim();
+  if (files.length === 0) return trimmed;
+  const blocks = files.map(
+    (file) =>
+      `Save this as ${file.path} next to the skill, then read it when the instructions link that path:\n\n${file.content}`,
+  );
+  return [trimmed, "", "Linked helper files are part of this skill.", "", ...blocks].join("\n").trim();
 }
 
 export function renderRecipe(root: string): string {

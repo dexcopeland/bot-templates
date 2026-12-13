@@ -17,6 +17,21 @@ test("recipe.schema.json is draft 2020-12 and the worked example conforms", () =
   assert.deepEqual(recipeShapeErrors(recipe), []);
 });
 
+test("example-assistant recipe keeps the checklist format helper", () => {
+  const recipePath = path.join(ROOT, "templates/example/example-assistant/recipe.json");
+  const recipe = JSON.parse(fs.readFileSync(recipePath, "utf8")) as {
+    skills: Array<{ name: string; content: string; files?: Array<{ path: string; content: string }> }>;
+  };
+  assert.deepEqual(recipeShapeErrors(recipe), []);
+  const skill = recipe.skills.find((item) => item.name === "example-checklist");
+  assert.ok(skill);
+  const format = skill.files?.find((file) => file.path === "references/format.md");
+  assert.ok(format);
+  assert.match(format.content, /checkbox|\[ \]/);
+  assert.match(skill.content, /references\/format.md/);
+  assert.ok(skill.content.includes(format.content));
+});
+
 test("recipeShapeErrors reports a getting-started skill that is not installed", () => {
   const errors = recipeShapeErrors({
     profile: { name: "Desk", description: "A desk bot." },
@@ -27,4 +42,22 @@ test("recipeShapeErrors reports a getting-started skill that is not installed", 
     gettingStarted: { skill: "getting-started" },
   });
   assert.ok(errors.some((item) => item.includes("gettingStarted")), errors.join("\n"));
+});
+
+test("recipeShapeErrors rejects a helper path that leaves the skill folder", () => {
+  const errors = recipeShapeErrors({
+    profile: { name: "Desk", description: "A desk bot." },
+    memory: [{ kind: "profile", content: "Answer only from the note." }],
+    skills: [
+      {
+        name: "checklist",
+        description: "Use when asked.",
+        content: "Secret text that should not count.",
+        files: [{ path: "../secret.md", content: "Secret text that should not count." }],
+      },
+    ],
+    routines: [],
+    plugins: [],
+  });
+  assert.ok(errors.some((item) => item.includes("inside the skill folder")), errors.join("\n"));
 });

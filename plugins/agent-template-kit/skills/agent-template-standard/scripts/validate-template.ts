@@ -329,7 +329,7 @@ function checkReadme(root: string, errors: string[]): void {
 interface LooseRecipe {
   profile?: { name?: unknown; description?: unknown; avatarColor?: unknown; avatarShape?: unknown };
   memory?: Array<{ kind?: unknown; content?: unknown }>;
-  skills?: Array<{ name?: unknown; description?: unknown; content?: unknown }>;
+  skills?: Array<{ name?: unknown; description?: unknown; content?: unknown; files?: unknown }>;
   routines?: Array<{ name?: unknown; slug?: unknown; description?: unknown; content?: unknown }>;
   plugins?: unknown;
   gettingStarted?: { skill?: unknown };
@@ -381,12 +381,48 @@ export function recipeShapeErrors(recipe: unknown, schema: SchemaEnum = loadSche
         errors.push("recipe skill must be an object");
         continue;
       }
+      for (const key of Object.keys(skill)) {
+        if (!["name", "description", "content", "files"].includes(key)) {
+          errors.push(`recipe skill has unknown field: ${key}`);
+        }
+      }
       for (const key of ["name", "description", "content"] as const) {
         if (typeof skill[key] !== "string" || !String(skill[key]).trim()) errors.push(`recipe skill ${key} must be a non-empty string`);
       }
       if (typeof skill.name === "string") {
         if (names.has(skill.name)) errors.push(`recipe duplicate skill name: ${skill.name}`);
         names.add(skill.name);
+      }
+      if (!("files" in skill)) continue;
+      if (!Array.isArray(skill.files)) {
+        errors.push("recipe skill files must be a list");
+        continue;
+      }
+      const paths = new Set<string>();
+      for (const file of skill.files) {
+        if (!isRecord(file)) {
+          errors.push("recipe skill file must be an object");
+          continue;
+        }
+        for (const key of Object.keys(file)) {
+          if (key !== "path" && key !== "content") errors.push(`recipe skill file has unknown field: ${key}`);
+        }
+        const filePath = file.path;
+        const fileContent = file.content;
+        const pathOk =
+          typeof filePath === "string" &&
+          filePath.trim().length > 0 &&
+          !filePath.startsWith("/") &&
+          !filePath.includes("\\") &&
+          !filePath.split("/").includes("..");
+        if (!pathOk) errors.push("recipe skill file path must stay inside the skill folder");
+        else if (paths.has(filePath)) errors.push(`recipe skill duplicate file path: ${filePath}`);
+        else paths.add(filePath);
+        if (typeof fileContent !== "string" || !fileContent.trim()) {
+          errors.push("recipe skill file content must be a non-empty string");
+        } else if (typeof skill.content === "string" && !skill.content.includes(fileContent)) {
+          errors.push(`recipe skill content is missing the text of ${String(filePath)}`);
+        }
       }
     }
   }

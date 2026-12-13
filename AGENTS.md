@@ -23,7 +23,7 @@ The template directory is complete. Read skills from `<template>/skills/`.
 1. Read `template.json` for `name`, `description`, `skills`, `version`, `status`, `license`, and `example`.
 2. Read `README.md` in the template. It includes a fallback prompt that points at `recipe.json` when a share link is missing. This repository has not verified that a host import accepts `recipe.json`. If the import does not, build from the markdown.
 3. Read `persona.md`, `scope.md`, `tools.md`, `routines.md`, `prompts.md`, and `checks.md`.
-4. For each id in `template.json` `skills`, read `skills/<id>/SKILL.md`. Then read every relative file that `SKILL.md` links. Those links cover the helper files in the skill folder.
+4. For each id in `template.json` `skills`, read `skills/<id>/SKILL.md`. Then read every relative file that `SKILL.md` links. Those links cover the helper files in the skill folder. The generated recipe stores those helper files on the skill and repeats their text in the skill content.
 5. For Grok Bot, follow `grok-bot.md`.
 6. For any other host, follow `other-platforms.md`.
 

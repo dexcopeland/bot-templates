@@ -25,7 +25,7 @@
 Paste this into the main assistant. Replace the URL with the raw recipe.json for this folder.
 
 ```text
-Create a new Grok Bot named "{{Template Name}}" from the profile, standing rules in memory, skills, and routines in {{raw-recipe-url}}.
+Create a new Grok Bot named "{{Template Name}}" from the profile, standing rules in memory, skills, and routines in {{raw-recipe-url}}. When a skill lists files, save each file at its path next to that skill before following links in the skill text.
 ```
 
 ## Credits and license
