@@ -1,16 +1,18 @@
 # Bot templates
 
-> Domain-specific bot templates and skills from Dex Copeland. Each template folder is a complete package for Grok Bot and for other agent hosts.
+> Domain-specific bot templates and skills from Dex Copeland. Each template folder is a complete package for Grok Bot and for other agent hosts. Tooling is TypeScript.
 
-Agents install a template from this repository by reading AGENTS.md, then catalog.json, then the template folder. Sample entries are marked EXAMPLE.
+Agents install a template from this repository by reading AGENTS.md, then catalog.json, then the template folder. Sample entries are marked EXAMPLE. recipe.json is generated from the markdown and is the fallback when a share link is missing. This repository has not verified that a host import accepts recipe.json.
 
 ## Start here
 
 - [AGENTS.md](AGENTS.md): How to find and install a template
-- [README.md](README.md): Human overview and layout
+- [README.md](README.md): Human overview, standard, and TypeScript workflow
 - [catalog.json](catalog.json): Index of templates and skills
 - [catalog.schema.json](catalog.schema.json): Catalog shape
 - [CONTRIBUTING.md](CONTRIBUTING.md): Authoring rules, sync rule, and skeletons
+- [Agent template standard](skills/agent-template-standard/SKILL.md): How to build a template, including hard rules, checks, and recipe.json
+- [Recipe schema](skills/agent-template-standard/recipe.schema.json): Shape of a generated recipe
 
 ## Templates
 
@@ -18,4 +20,9 @@ Agents install a template from this repository by reading AGENTS.md, then catalo
 
 ## Skills
 
+- [Agent Template Standard](skills/agent-template-standard/SKILL.md): Canonical authoring skill. The installable copy for Cursor is plugins/agent-template-kit/skills/agent-template-standard/ and must match.
 - [Example Checklist](skills/example-checklist/SKILL.md): EXAMPLE. Canonical sample skill. The installable copy lives inside the template that uses it.
+
+## Credits
+
+Recipe, hard rules, checks, empty-run routines, and the pre-publish sweep follow ethanolivertroy/grok-grc-agent-starter by Ethan Troy (MIT). This repository keeps its own wording and its catalog, host-neutral files, and host ports.

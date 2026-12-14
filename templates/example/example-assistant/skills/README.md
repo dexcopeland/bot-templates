@@ -1,7 +1,7 @@
 # Bundled skills
 
-These folders are copies of the canonical skills this template uses.
+`example-checklist` is a copy of the canonical skill at the repository root. Edit that copy and run `npm run sync-skills`.
 
-The source of truth is `skills/<skill-id>/` at the root of the bot-templates repo. Authors edit that copy and run `python3 scripts/sync_skills.py`.
+`getting-started` is local to this template. Sync leaves it in place.
 
 When you install this template, use the copies in this folder. They are here so the template stands alone.

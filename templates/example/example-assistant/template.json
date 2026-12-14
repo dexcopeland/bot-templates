@@ -4,6 +4,14 @@
   "description": "Sample bot that answers with a three-item checklist.",
   "domain": "example",
   "domains": ["example"],
-  "skills": ["example-checklist"],
-  "example": true
+  "skills": ["getting-started", "example-checklist"],
+  "example": true,
+  "version": "1.0.1",
+  "status": "draft",
+  "license": "MIT",
+  "avatar": { "color": "gray", "shape": "square" },
+  "credits": [
+    "Sample layout for this repository.",
+    "Recipe shape follows ethanolivertroy/grok-grc-agent-starter by Ethan Troy (MIT)."
+  ]
 }
